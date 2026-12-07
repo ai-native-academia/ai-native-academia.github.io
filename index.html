@@ -350,6 +350,11 @@
   }
   .schedule-list .session { font-size: 14px; font-weight: 500; line-height: 1.35; }
   .schedule-list .session strong { font-weight: 650; }
+  .schedule-list .talk-title {
+    display: block;
+    margin-top: 3px;
+    color: var(--ink-soft);
+  }
 
   /* ---------- PEOPLE GRIDS ---------- */
   .group-label {
@@ -590,12 +595,36 @@
         <div class="schedule-block-head"><h3>Morning</h3><span>08:00–13:00</span></div>
         <ol class="schedule-list" aria-label="Morning workshop schedule">
           <li><time datetime="2026-12-12T08:00:00-05:00">08:00–08:10</time><div class="session">Opening Remarks</div></li>
-          <li><time datetime="2026-12-12T08:10:00-05:00">08:10–08:40</time><div class="session"><strong>Invited Talk 1</strong> (James Zou)</div></li>
-          <li><time datetime="2026-12-12T08:40:00-05:00">08:40–09:10</time><div class="session"><strong>Invited Talk 2</strong> (Kyunghyun Cho)</div></li>
+          <li>
+            <time datetime="2026-12-12T08:10:00-05:00">08:10–08:40</time>
+            <div class="session">
+              <strong>Invited Talk 1</strong> (James Zou, remote)
+              <span class="talk-title">Agentic knowledge and conferences</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-12-12T08:40:00-05:00">08:40–09:10</time>
+            <div class="session">
+              <strong>Invited Talk 2</strong> (Kyunghyun Cho)
+              <span class="talk-title">Learning from teaching &lt;Fundamentals of Machine Learning&gt; in this new era</span>
+            </div>
+          </li>
           <li class="break"><time datetime="2026-12-12T09:10:00-05:00">09:10–09:25</time><div class="session">Coffee Break</div></li>
           <li><time datetime="2026-12-12T09:25:00-05:00">09:25–09:40</time><div class="session">ARA Sponsor Talk &amp; Award Announcement</div></li>
-          <li><time datetime="2026-12-12T09:40:00-05:00">09:40–10:10</time><div class="session"><strong>Invited Talk 3</strong> (Hiromu Yakura)</div></li>
-          <li><time datetime="2026-12-12T10:10:00-05:00">10:10–10:40</time><div class="session"><strong>Invited Talk 4</strong> (Hima Lakkaraju)</div></li>
+          <li>
+            <time datetime="2026-12-12T09:40:00-05:00">09:40–10:10</time>
+            <div class="session">
+              <strong>Invited Talk 3</strong> (Hiromu Yakura)
+              <span class="talk-title">Cultural Co-Evolution and Convergence between Humans and AI</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-12-12T10:10:00-05:00">10:10–10:40</time>
+            <div class="session">
+              <strong>Invited Talk 4</strong> (Nihar B. Shah)
+              <span class="talk-title">Aladdin and the Magic Latex</span>
+            </div>
+          </li>
           <li><time datetime="2026-12-12T10:40:00-05:00">10:40–11:30</time><div class="session">Contributed Talks (5 oral papers)</div></li>
           <li class="break"><time datetime="2026-12-12T11:30:00-05:00">11:30–13:00</time><div class="session">Lunch &amp; Poster Session</div></li>
         </ol>
@@ -603,9 +632,21 @@
       <div class="schedule-block">
         <div class="schedule-block-head"><h3>Afternoon</h3><span>13:00–17:00</span></div>
         <ol class="schedule-list" aria-label="Afternoon workshop schedule">
-          <li><time datetime="2026-12-12T13:00:00-05:00">13:00–13:30</time><div class="session"><strong>Invited Talk 5</strong> (Lin Peng)</div></li>
-          <li><time datetime="2026-12-12T13:30:00-05:00">13:30–14:00</time><div class="session"><strong>Invited Talk 6</strong> (Yian Yin)</div></li>
-          <li><time datetime="2026-12-12T14:00:00-05:00">14:00–14:30</time><div class="session"><strong>Invited Talk 7</strong> (Nihar B. Shah)</div></li>
+          <li>
+            <time datetime="2026-12-12T13:00:00-05:00">13:00–13:30</time>
+            <div class="session">
+              <strong>Invited Talk 5</strong> (Lin Peng)
+              <span class="talk-title">AI, Opinion Ecosystems, and Finance</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-12-12T13:30:00-05:00">13:30–14:00</time>
+            <div class="session">
+              <strong>Invited Talk 6</strong> (Yian Yin)
+              <span class="talk-title">AI and the Shifting Burden of Knowledge: Production, Evaluation, and the (Re)Organization of Expertise</span>
+            </div>
+          </li>
+          <li><time datetime="2026-12-12T14:00:00-05:00">14:00–14:30</time><div class="session"><strong>Invited Talk 7</strong> (details pending)</div></li>
           <li class="break"><time datetime="2026-12-12T14:30:00-05:00">14:30–14:50</time><div class="session">Coffee Break</div></li>
           <li><time datetime="2026-12-12T14:50:00-05:00">14:50–15:20</time><div class="session">Contributed Talks (3 oral papers)</div></li>
           <li><time datetime="2026-12-12T15:20:00-05:00">15:20–16:20</time><div class="session">All-PC-Chair Panel</div></li>
@@ -641,6 +682,7 @@
         <div class="name"><a href="https://himalakkaraju.github.io/">Hima Lakkaraju</a></div>
         <div class="aff">Harvard / Google</div>
         <div class="role">Detecting LLM-generated reviews</div>
+        <div class="role">Tentative talk: The Peer Review-LLM Situationship</div>
       </div>
       <div class="person">
         <img class="photo" src="assets/hiromu.jpg" alt="Hiromu Yakura" />
