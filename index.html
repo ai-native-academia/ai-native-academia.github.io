@@ -325,22 +325,24 @@
     letter-spacing: 0.04em;
   }
   .schedule-list {
+    --schedule-time-width: 96px;
+    --schedule-column-gap: 12px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .schedule-list li {
+  .schedule-list > li {
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: var(--schedule-time-width) minmax(0, 1fr);
+    gap: var(--schedule-column-gap);
     align-items: center;
     min-height: 43px;
     padding: 9px 14px;
     border-bottom: 1px solid var(--rule);
   }
-  .schedule-list li:last-child { border-bottom: 0; }
-  .schedule-list li:nth-child(even) { background: rgba(236, 239, 243, 0.5); }
-  .schedule-list li.break { color: var(--ink-soft); background: rgba(23, 67, 92, 0.07); }
+  .schedule-list > li:last-child { border-bottom: 0; }
+  .schedule-list > li:nth-child(even) { background: rgba(236, 239, 243, 0.5); }
+  .schedule-list > li.break { color: var(--ink-soft); background: rgba(23, 67, 92, 0.07); }
   .schedule-list time {
     color: var(--accent);
     font-family: 'Source Serif 4', Georgia, serif;
@@ -355,6 +357,24 @@
     margin-top: 3px;
     color: var(--ink-soft);
   }
+  .paper-list {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .paper-list > li {
+    display: grid;
+    grid-template-columns: var(--schedule-time-width) minmax(0, 1fr);
+    gap: var(--schedule-column-gap);
+    align-items: baseline;
+    padding: 7px 0;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .paper-list strong { color: var(--accent); }
 
   /* ---------- PEOPLE GRIDS ---------- */
   .group-label {
@@ -421,7 +441,8 @@
     .schedule-meta { display: block; margin-top: -10px; }
     .schedule-meta span { display: block; margin-top: 3px; }
     .schedule-grid { grid-template-columns: 1fr; gap: 16px; }
-    .schedule-list li { grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 10px 12px; }
+    .schedule-list { --schedule-time-width: 88px; --schedule-column-gap: 10px; }
+    .schedule-list > li { padding: 10px 12px; }
     table.topics td.title { width: 40%; }
     .people { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px 14px; }
     .person .photo { width: 90px; height: 90px; }
@@ -625,7 +646,32 @@
               <span class="talk-title">Aladdin and the Magic Latex</span>
             </div>
           </li>
-          <li><time datetime="2026-12-12T10:40:00-05:00">10:40–11:30</time><div class="session">Contributed Talks (5 oral papers)</div></li>
+          <li>
+            <time datetime="2026-12-12T10:40:00-05:00">10:40–11:30</time>
+            <div class="session"><strong>Contributed Talks</strong> (5 oral papers)</div>
+            <ol class="paper-list" aria-label="Morning contributed talks" role="list">
+              <li>
+                <time datetime="2026-12-12T10:40:00-05:00">10:40–10:50</time>
+                <span><strong>#26</strong> Who Gets to Submit? Regulating Submission Volume Through Token Mechanisms</span>
+              </li>
+              <li>
+                <time datetime="2026-12-12T10:50:00-05:00">10:50–11:00</time>
+                <span><strong>#38</strong> Use and Effects of LLMs in Peer Review: A Randomized Experiment and Survey Study at ICML 2026 Involving Over 24,000 Papers and 17,000 Reviewers</span>
+              </li>
+              <li>
+                <time datetime="2026-12-12T11:00:00-05:00">11:00–11:10</time>
+                <span><strong>#57</strong> A Missing Piece for Trustworthy AI Reviewers: From Benchmarking Rhetorical Robustness to SciCore Review</span>
+              </li>
+              <li>
+                <time datetime="2026-12-12T11:10:00-05:00">11:10–11:20</time>
+                <span><strong>#25</strong> Benchmarking Agentic Review Systems</span>
+              </li>
+              <li>
+                <time datetime="2026-12-12T11:20:00-05:00">11:20–11:30</time>
+                <span><strong>#20</strong> ARA: Agentic Reproducibility Assessment For Scalable Support Of Scientific Peer-Review</span>
+              </li>
+            </ol>
+          </li>
           <li class="break"><time datetime="2026-12-12T11:30:00-05:00">11:30–13:00</time><div class="session">Lunch &amp; Poster Session</div></li>
         </ol>
       </div>
@@ -648,7 +694,24 @@
           </li>
           <li><time datetime="2026-12-12T14:00:00-05:00">14:00–14:30</time><div class="session"><strong>Invited Talk 7</strong> (details pending)</div></li>
           <li class="break"><time datetime="2026-12-12T14:30:00-05:00">14:30–14:50</time><div class="session">Coffee Break</div></li>
-          <li><time datetime="2026-12-12T14:50:00-05:00">14:50–15:20</time><div class="session">Contributed Talks (3 oral papers)</div></li>
+          <li>
+            <time datetime="2026-12-12T14:50:00-05:00">14:50–15:20</time>
+            <div class="session"><strong>Contributed Talks</strong> (3 oral papers)</div>
+            <ol class="paper-list" aria-label="Afternoon contributed talks" role="list">
+              <li>
+                <time datetime="2026-12-12T14:50:00-05:00">14:50–15:00</time>
+                <span><strong>#12</strong> LLM Detection as an Intervention: Downstream Impact under Strategic User Behavior</span>
+              </li>
+              <li>
+                <time datetime="2026-12-12T15:00:00-05:00">15:00–15:10</time>
+                <span><strong>#88</strong> Learning Automated Checklists to Reduce Lottery Effects in Scientific Peer Review</span>
+              </li>
+              <li>
+                <time datetime="2026-12-12T15:10:00-05:00">15:10–15:20</time>
+                <span><strong>#55</strong> Position: Want Better ML Reviews? Stop Asking Nicely and Start Incentivizing with a Credit System</span>
+              </li>
+            </ol>
+          </li>
           <li><time datetime="2026-12-12T15:20:00-05:00">15:20–16:20</time><div class="session">All-PC-Chair Panel</div></li>
           <li><time datetime="2026-12-12T16:20:00-05:00">16:20–16:50</time><div class="session">Open Q&amp;A with PC Chairs</div></li>
           <li><time datetime="2026-12-12T16:50:00-05:00">16:50–17:00</time><div class="session">Closing Remarks</div></li>
