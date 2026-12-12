@@ -103,6 +103,18 @@
     color: var(--accent);
     font-weight: 500;
   }
+  .room-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 2px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .hero-room { margin: 0 0 22px; }
+  .hero-room .room-badge { padding: 8px 14px; font-size: 20px; }
   header.hero .tagline {
     font-family: 'Source Serif 4', Georgia, serif;
     font-style: italic;
@@ -285,6 +297,7 @@
   /* ---------- WORKSHOP SCHEDULE ---------- */
   .schedule-meta {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 24px;
     margin: -18px 0 22px;
@@ -440,7 +453,8 @@
     .stats { grid-template-columns: repeat(2, 1fr); }
     .timeline .item { grid-template-columns: 1fr; gap: 4px; }
     .schedule-meta { display: block; margin-top: -10px; }
-    .schedule-meta span { display: block; margin-top: 3px; }
+    .schedule-timezone { display: block; margin-top: 3px; }
+    .schedule-meta .room-badge { margin-top: 8px; }
     .schedule-grid { grid-template-columns: 1fr; gap: 16px; }
     .schedule-list { --schedule-time-width: 88px; --schedule-column-gap: 10px; }
     .schedule-list > li { padding: 10px 12px; }
@@ -489,6 +503,7 @@
   <div class="container">
     <div class="eyebrow">NeurIPS 2026 Workshop &nbsp;·&nbsp; Atlanta, Dec 12, 2026</div>
     <h1>AI-Native Academia: <em>Authorship,</em> Peer Review, and Conference Governance under AI</h1>
+    <p class="hero-room"><span class="room-badge">Room C202-204</span></p>
     <p class="tagline">Academic publishing is becoming AI-native before its governance is ready. This workshop convenes the PC chairs of ICLR, ICML, and CVPR to redesign authorship, peer review, citation, and conference governance under AI.</p>
     <div class="cta-row">
       <a class="cta primary" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AI-Native_Academia" target="_blank" rel="noopener noreferrer">Submit on OpenReview</a>
@@ -610,7 +625,8 @@
     </div>
     <div class="schedule-meta">
       <strong>Saturday, December 12, 2026</strong>
-      <span>Eastern Standard Time (EST)</span>
+      <span class="schedule-timezone">Eastern Standard Time (EST)</span>
+      <span class="room-badge">Room C202-204</span>
     </div>
     <div class="schedule-grid">
       <div class="schedule-block">
